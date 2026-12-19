@@ -140,6 +140,7 @@ export default function BackgroundGallery() {
   active === 1 || active === 3
     ? 'bg-emerald-900'
     : 'bg-black';
+    const mostrarAdornos = active === 1 || active === 3;
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -178,6 +179,27 @@ export default function BackgroundGallery() {
   return (
       <main className={`relative h-screen w-full overflow-hidden ${backgroundColor} cursor-none`}>
 
+<div
+  className="pointer-events-none absolute inset-0 z-40 flex items-start justify-between"
+  style={{
+    opacity: mostrarAdornos ? 1 : 0,
+    transition: 'opacity 1.5s ease-in-out',
+    visibility: mostrarAdornos ? 'visible' : 'visible',
+  }}
+>
+  <img
+    src="/Lazo3.png"
+    alt=""
+    className="mr-auto w-6/12"
+  />
+
+  <img
+    src="/Lazo2.png"
+    alt=""
+    className="ml-auto w-6/12"
+  />
+</div>
+
       {/* ACTIVE BACKGROUND */}
       <div className="absolute inset-0">
         <ActiveBackground key={active} active={active} />
@@ -194,7 +216,7 @@ export default function BackgroundGallery() {
           <img
             src="/LOGOATLAS.png"
             alt="Imagen central"
-            className="relative z-10 max-h-[65vh] max-w-[55vw] object-contain"
+            className="relative z-10 max-h-[70vh] max-w-[60vw] object-contain"
           />
 
         </div>

@@ -373,7 +373,7 @@ const buildAtlas = () => {
 export default function PixelSnow({
   color = '#ffffff',
   variant = 'snowflake',
-  density = 0.5,
+  density = 0.6,
   speed = 1,
   wind = 0.25,
   sway = 0.5,
