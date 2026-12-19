@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -9,8 +8,6 @@ import Lightfall from './component/Lightfall';
 import PixelSnow from './component/PixelSnow';
 import SlicedWaves from './component/SlicedWaves';
 import Plasma from './component/Plasma';
-
-
 
 
 const backgrounds = [
@@ -176,52 +173,57 @@ export default function BackgroundGallery() {
     };
   }, []);
 
+
+
+
+  
   return (
       <main className={`relative h-screen w-full overflow-hidden ${backgroundColor} cursor-none`}>
 
-<div
-  className="pointer-events-none absolute inset-0 z-40 flex items-start justify-between"
-  style={{
-    opacity: mostrarAdornos ? 1 : 0,
-    transition: 'opacity 1.5s ease-in-out',
-    visibility: mostrarAdornos ? 'visible' : 'visible',
-  }}
->
-  <img
-    src="/Lazo3.png"
-    alt=""
-    className="mr-auto w-6/12"
-  />
-
-  <img
-    src="/Lazo2.png"
-    alt=""
-    className="ml-auto w-6/12"
-  />
-</div>
-
-      {/* ACTIVE BACKGROUND */}
-      <div className="absolute inset-0">
-        <ActiveBackground key={active} active={active} />
-      </div>
-
-      {/* CENTRAL FLOATING IMAGE */}
-      <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
-        <div className="relative flex items-center justify-center">
-
-          {/* SOFT GLOW */}
-          <div className="absolute inset-5 scale-110 rounded-full bg-white/90 blur-[50px]" />
-
-          {/* IMAGE */}
+        {/* ADORNOS NAVIDEÑOS */}
+        <div
+              className="pointer-events-none absolute inset-0 z-40 flex items-start justify-between"
+              style={{
+                opacity: mostrarAdornos ? 1 : 0,
+                transition: 'opacity 1.5s ease-in-out',
+                visibility: mostrarAdornos ? 'visible' : 'visible',
+              }}
+            >
           <img
-            src="/LOGOATLAS.png"
-            alt="Imagen central"
-            className="relative z-10 max-h-[70vh] max-w-[60vw] object-contain"
+            src="/Lazo3.png"
+            alt=""
+            className="mr-auto w-6/12"
           />
 
+          <img
+            src="/Lazo2.png"
+            alt=""
+            className="ml-auto w-6/12"
+          />
         </div>
-      </div>
 
-    </main>
+        {/* ACTIVE BACKGROUND */}
+        <div className="absolute inset-0">
+          <ActiveBackground key={active} active={active} />
+        </div>
+
+        {/* CENTRAL FLOATING IMAGE */}
+        <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+          <div className="relative flex items-center justify-center">
+
+            {/* SOFT GLOW */}
+            <div className="absolute inset-5 scale-110 rounded-full bg-white/90 blur-[50px]" />
+
+            {/* IMAGE */}
+            <img
+              src="/LOGOATLAS.png"
+              alt="Imagen central"
+              className="relative z-10 max-h-[70vh] max-w-[60vw] object-contain"
+            />
+
+          </div>
+        </div>
+
+      </main>
   );
 }
