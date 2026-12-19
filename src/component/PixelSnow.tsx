@@ -383,7 +383,7 @@ export default function PixelSnow({
   brightness = 1,
   glow = 0.8,
   twinkle = 0.35,
-  accumulate = true,
+  accumulate = false,
   mouseInteraction = true,
   intro = true,
   fade = 0,
